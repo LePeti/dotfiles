@@ -24,6 +24,7 @@
     # cmpn = !git show-ref --verify --quiet refs/heads/master && git checkout master && git pull && git checkout -b || git show-ref --verify --quiet refs/heads/main && git checkout main && git pull && git checkout -b
 [core]
     editor = code --wait
+	hooksPath = /Users/I525723/.git-hooks
 [pull]
     rebase = false
 [merge]
@@ -38,3 +39,7 @@
 	defaultBranch = main
 [push]
 	autoSetupRemote = true
+[commit]
+	template = /Users/I525723/.gitmessage
+[git-mob]
+	co-author = Miklos Torbics <miklos.torbics@emarsys.com>

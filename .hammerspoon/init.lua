@@ -3,7 +3,7 @@ require('watcher')
 require('caffeinate')
 require('window_movements')
 require('app_hotkeys')
-require('open_url')
+require('music_stopper')
 require('window_focus')
 require('insert_date')
 require('arrow_rebinds')
@@ -11,8 +11,6 @@ require('chrome-tab-hotkeys')
 require('sound_output_device_change_notif')
 
 hs.loadSpoon("SpoonInstall")
-
-spoon.SpoonInstall:andUse("PopupTranslateSelection")
 
 -- reload hammerspoon
 hyper:bind({}, 'p', function()
@@ -26,16 +24,9 @@ hyper:bind({}, 'a', function()
     hyper.triggered = true
 end)
 
--- translate selection
-hyper:bind({}, 'x', function()
-    spoon.PopupTranslateSelection:translateSelectionPopup('hungarian', 'english')
-end)
-
 -- Lock
 hyper:bind({}, "q", function()
-    hs.caffeinate.startScreensaver()
-    hs.spotify.pause()
-    -- hs.audiodevice.defaultOutputDevice():setVolume(0)
+    hs.caffeinate.lockScreen()
 end)
 
 
@@ -53,6 +44,11 @@ end)
 -- paste my email address
 hyper:bind({"cmd"}, "e", function()
     hs.eventtap.keyStrokes("lukacs.peter.andras@gmail.com", hs.application.frontmostApplication())
+end)
+
+-- paste my zoom room link
+hyper:bind({"cmd"}, "3", function()
+    hs.eventtap.keyStrokes("https://sap-se.zoom.us/j/99439129507", hs.application.frontmostApplication())
 end)
 
 -- HS loaded notification
