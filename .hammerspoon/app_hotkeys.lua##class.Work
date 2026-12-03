@@ -24,10 +24,10 @@ local applicationHotkeys = {
     t = 'iTerm',
     -- u = 'Perplexity',
     v = 'Slack',
-    -- w = 'WhatsApp in chrome',
-    -- x is 'translate selection',
+    -- w is 'WhatsApp in chrome',
+    x = 'Microsoft Teams',
     -- y = 'Spotify in chrome',
-    z = 'zoom.us',
+    -- z = 'zoom.us',
     -- ["2"] = 'Flow'
 }
 

@@ -37,7 +37,7 @@ hyper:bind({}, 'y', function()
 end)
 
 hyper:bind({}, '2', function()
-    openUrlInChrome("https://sap-se.zoom.us/j/99439129507", "Profile 1")
+    openUrlInChrome("https://teams.microsoft.com/meet/3371304405645?p=aHbnWFyOA0iDyLeUHD", "Profile 1")
 end)
 
 hyper:bind({}, '3', function()

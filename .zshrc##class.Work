@@ -5,15 +5,15 @@ ZSH_THEME="af-magic"
 source $ZSH/oh-my-zsh.sh
 
 # enable zsh-completions
-if type brew &>/dev/null; then
-  FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
-
-  autoload -Uz compinit
+FPATH=/opt/homebrew/share/zsh-completions:$FPATH
+autoload -Uz compinit
+if [[ -n ${ZDOTDIR}/.zcompdump(#qN.mh+24) ]]; then
   compinit
+else
+  compinit -C
 fi
 
 plugins=(
-    zsh-completions
     autojump
 )
 
@@ -22,6 +22,7 @@ alias zshconfig="code ~/.zshrc"
 alias hotkeys="code /Users/I525723/.hammerspoon/"
 alias command-hints="cat ~/.command-hints.md"
 alias restart-shell="zsh -l"
+alias sel="code /Users/I525723/Library/CloudStorage/OneDrive-SAPSE/Data\ and\ Intelligence\ Cloud\ -\ Documents"
 alias dil='docker image ls'
 alias dip='docker image prune -f'
 alias dp='docker ps'
@@ -29,8 +30,8 @@ alias dp='docker ps'
 # autojump
 [ -f $HOMEBREW_PREFIX/etc/profile.d/autojump.sh ] && . $HOMEBREW_PREFIX/etc/profile.d/autojump.sh
 
-# disable Chrome's two/three finger 'go back/forward' navigation
-defaults write com.google.Chrome AppleEnableSwipeNavigateWithScrolls -bool FALSE
+# disable Chrome's two/three finger 'go back/forward' navigation (run it once, this writes to macOS preferences and persists.)
+# defaults write com.google.Chrome AppleEnableSwipeNavigateWithScrolls -bool FALSE
 
 # Emarsys
 
@@ -52,30 +53,27 @@ alias cep="$PREDICT_SRC/style/predict-connect.sh check"
 
 . "$HOME/.local/bin/env"
 
+# secu triage skill JIRA API/BlackDuck token import (https://emarsys.jira.com/)
+# How to add the token to the keychain:
+# security add-generic-password -a "$USER" -s "secu-planning-skill-jira-api-token" -w "your_jira_token_goes_here"
+export JIRA_API_TOKEN="$(security find-generic-password -a "$USER" -s "secu-planning-skill-jira-api-token" -w)"
+export BLACKDUCK_API_TOKEN="$(security find-generic-password -a "$USER" -s "secu-planning-skill-bd-api-token" -w)"
+
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+nvm() {
+  unfunction nvm
+  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+  nvm "$@"
+}
 
 # VS Code Shell Integration for Copilot
 # Fix for terminal completion detection issue
 if [[ "$TERM_PROGRAM" == "vscode" ]]; then
-    # Disable RPROMPT in VS Code (causes detection issues)
-    unset RPROMPT
-    unset RPS1
-
-    # Load VS Code shell integration
-    [[ -f "$(code --locate-shell-integration-path zsh)" ]] && \
-        . "$(code --locate-shell-integration-path zsh)"
+    unset RPROMPT RPS1
+    [[ -f "/Applications/Visual Studio Code.app/Contents/Resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-rc.zsh" ]] && . "/Applications/Visual Studio Code.app/Contents/Resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-rc.zsh"
 fi
-# Android SDK
-export ANDROID_HOME=$HOME/Library/Android/sdk
-export PATH=$PATH:$ANDROID_HOME/emulator
-export PATH=$PATH:$ANDROID_HOME/platform-tools
-
-# Java 17 (bundled with Android Studio)
-export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-export PATH="$JAVA_HOME/bin:$PATH"

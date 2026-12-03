@@ -9,6 +9,7 @@ require('insert_date')
 require('arrow_rebinds')
 require('chrome-tab-hotkeys')
 require('sound_output_device_change_notif')
+require('bluetooth_headphones')
 
 hs.loadSpoon("SpoonInstall")
 
@@ -17,12 +18,10 @@ hyper:bind({}, 'p', function()
     hs.reload()
 end)
 
--- bind hyper + 'a' as cmd + shift + m --> switch user in chrome
-hyper:bind({}, 'a', function()
-    hs.eventtap.keyStroke({'cmd', 'shift'}, 'm')
-    hs.eventtap.keyStroke({}, 'return')
-    hyper.triggered = true
-end)
+local switchChromeProfile = require('chrome_profile_switcher')
+
+hyper:bind({}, 'a', switchChromeProfile)
+
 
 -- Lock
 hyper:bind({}, "q", function()
@@ -49,6 +48,31 @@ end)
 -- paste my zoom room link
 hyper:bind({"cmd"}, "3", function()
     hs.eventtap.keyStrokes("https://sap-se.zoom.us/j/99439129507", hs.application.frontmostApplication())
+end)
+
+-- Toggle Teams mic (cmd+shift+M) and video (cmd+shift+O)
+hyper:bind({"cmd"}, 'x', function()
+    local teams = hs.application.get('com.microsoft.teams2')
+    if teams then
+        teams:activate()
+        hs.timer.doAfter(0.1, function()
+            hs.eventtap.keyStroke({'cmd', 'shift'}, 'm')
+            hs.eventtap.keyStroke({'cmd', 'shift'}, 'o')
+        end)
+    else
+        hs.alert.show('Teams is not running')
+    end
+    hyper.triggered = true
+end)
+
+-- Switch to Hungarian QWERTY keyboard layout
+hyper:bind({"cmd"}, "h", function()
+    hs.keycodes.currentSourceID("com.apple.keylayout.Hungarian-QWERTY")
+end)
+
+-- Switch to English (US) keyboard layout
+hyper:bind({"cmd"}, "u", function()
+    hs.keycodes.currentSourceID("com.apple.keylayout.ABC")
 end)
 
 -- HS loaded notification
