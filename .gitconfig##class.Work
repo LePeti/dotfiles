@@ -41,5 +41,3 @@
 	autoSetupRemote = true
 [commit]
 	template = /Users/I525723/.gitmessage
-[git-mob]
-	co-author = Miklos Torbics <miklos.torbics@emarsys.com>
