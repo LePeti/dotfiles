@@ -5,7 +5,6 @@
 local caffeine = hs.menubar.new()
 
 local function updateCaffeineDisplay(state)
-    local result
     if state then
         caffeine:setIcon("caffeine-active.png")
         hs.alert("Caffeine enabled", 1)
@@ -17,11 +16,6 @@ end
 
 function toggleCaffeine()
     updateCaffeineDisplay(hs.caffeinate.toggle("displayIdle"))
-end
-
-function removeCaffeine()
-    caffeine:delete()
-    caffeine = nil
 end
 
 if caffeine then
