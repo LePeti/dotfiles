@@ -18,9 +18,8 @@ hyper:bind({}, 'p', function()
     hs.reload()
 end)
 
-local switchChromeProfile = require('chrome_profile_switcher')
-
-hyper:bind({}, 'a', switchChromeProfile)
+local cycleAppWindows = require('cycle_app_windows')
+hyper:bind({}, 'a', cycleAppWindows)
 
 
 -- Lock
