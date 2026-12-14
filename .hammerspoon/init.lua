@@ -62,14 +62,18 @@ hyper:bind({"cmd"}, 'x', function()
     hyper.triggered = true
 end)
 
--- Switch to Hungarian QWERTY keyboard layout
+-- Toggle between Hungarian QWERTY and English (US) keyboard layouts
+local layouts = { "com.apple.keylayout.Hungarian-QWERTY", "com.apple.keylayout.ABC" }
 hyper:bind({"cmd"}, "h", function()
-    hs.keycodes.currentSourceID("com.apple.keylayout.Hungarian-QWERTY")
-end)
-
--- Switch to English (US) keyboard layout
-hyper:bind({"cmd"}, "u", function()
-    hs.keycodes.currentSourceID("com.apple.keylayout.ABC")
+    local current = hs.keycodes.currentSourceID()
+    local next = layouts[1]
+    for i, id in ipairs(layouts) do
+        if id == current then
+            next = layouts[(i % #layouts) + 1]
+            break
+        end
+    end
+    hs.keycodes.currentSourceID(next)
 end)
 
 -- HS loaded notification
