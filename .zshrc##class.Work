@@ -58,6 +58,7 @@ alias cep="$PREDICT_SRC/style/predict-connect.sh check"
 # security add-generic-password -a "$USER" -s "secu-planning-skill-jira-api-token" -w "your_jira_token_goes_here"
 export JIRA_API_TOKEN="$(security find-generic-password -a "$USER" -s "secu-planning-skill-jira-api-token" -w)"
 export BLACKDUCK_API_TOKEN="$(security find-generic-password -a "$USER" -s "secu-planning-skill-bd-api-token" -w)"
+export PAGERDUTY_API_KEY="$(security find-generic-password -a "$USER" -s "on-call-duty-cloud-skill" -w)"
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
